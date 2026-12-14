@@ -28,7 +28,7 @@ const galleryImages = [
     rotation: "-1.5deg",
   },
   {
-    src: "/images/couple-6.jpeg",
+    src: "/images/couple-6.webp",
     alt: "A beautiful moment together",
     rotation: "-1deg",
   },
