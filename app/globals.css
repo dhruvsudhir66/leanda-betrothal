@@ -1,0 +1,886 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Allura&display=swap');
+
+@import 'tailwindcss';
+
+/* =========================================
+   1. DESIGN TOKENS
+========================================= */
+
+:root {
+  --sage: #8B9F7B;
+  --sage-dark: #596b4d;
+  --butter: #F7E7A7;
+  --ivory: #F8F5EB;
+  --ink: #33372d;
+  --muted: #77796e;
+  --line: rgba(89, 107, 77, 0.22);
+}
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+/* =========================================
+   3. TYPOGRAPHY
+========================================= */
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-script {
+  font-family: 'Allura', cursive;
+}
+
+.font-italiana {
+  font-family: 'Italiana', serif;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+/* =========================================
+   4. COUPLE NAMES
+   Pinyon Script - Formal Calligraphy
+========================================= */
+
+.couple-script {
+  font-family: var(--font-couple), 'Pinyon Script', cursive !important;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(3.2rem, 8.5vw, 4.8rem);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #596b4d;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+.couple-ampersand {
+  font-family: var(--font-couple), 'Pinyon Script', cursive !important;
+  font-size: 0.82em;
+  font-weight: 400;
+  color: #9b9d79;
+  padding-inline: 0.035em;
+}
+
+/* =========================================
+   5. LAYOUT UTILITIES
+========================================= */
+
+.section-shell {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.image-cover {
+  background-size: cover;
+  background-position: center;
+}
+
+.soft-shadow {
+  box-shadow: 0 24px 80px rgba(48, 54, 39, 0.13);
+}
+
+/* =========================================
+   6. GRAIN TEXTURE
+========================================= */
+
+.grain {
+  position: relative;
+}
+
+.grain:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* =========================================
+   7. BUTTONS
+========================================= */
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 14px 25px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 9px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.outline-button:hover {
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+  color: var(--ivory);
+}
+
+/* =========================================
+   8. SAVE THE DATE
+========================================= */
+
+.save-date-scene {
+  isolation: isolate;
+}
+
+.save-date-card {
+  filter: drop-shadow(0 20px 45px rgba(15, 22, 12, 0.12));
+}
+
+.save-date-card > div {
+  border-radius: 2px;
+}
+
+/* =========================================
+   9. PHOTO FRAME
+========================================= */
+
+.photo-frame {
+  background: #fffdf6;
+  border: 1px solid rgba(139, 159, 123, 0.55);
+  box-shadow: 0 7px 22px rgba(53, 64, 44, 0.12);
+  overflow: hidden;
+}
+
+/* =========================================
+   10. OPEN INVITATION
+========================================= */
+
+.save-date-open {
+  border-radius: 0;
+  background: transparent;
+}
+
+/* =========================================
+   11. RESPONSIVE TYPOGRAPHY
+========================================= */
+
+@media (max-width: 480px) {
+  .save-date-card {
+    max-width: 390px;
+  }
+
+  .save-date-card > div {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .couple-script {
+    font-size: clamp(2.7rem, 9.5vw, 3.7rem);
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 350px) {
+  .couple-script {
+    font-size: 2.5rem;
+  }
+}
+
+/* =========================================
+   12. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   LUXURY WEDDING CALLIGRAPHY
+   Great Vibes
+========================================= */
+
+.couple-script {
+  font-family: var(--font-couple), cursive !important;
+  font-weight: 400;
+  font-style: normal;
+
+  /* Keep existing visual size */
+  font-size: clamp(3.2rem, 8.5vw, 4.8rem);
+
+  line-height: 1.35;
+  letter-spacing: 0;
+
+  /* Improved readability */
+  color: #485d3f;
+  -webkit-text-stroke: 0.2px currentColor;
+  text-shadow: 0 0.5px 0 rgba(72, 93, 63, 0.12);
+
+  text-align: center;
+  white-space: nowrap;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.couple-ampersand {
+  font-family: var(--font-couple), cursive !important;
+  font-size: 0.82em;
+  font-weight: 400;
+  color: #87936f;
+  padding-inline: 0.035em;
+  -webkit-text-stroke: 0.15px currentColor;
+}
+
+/* Responsive typography */
+
+@media (max-width: 480px) {
+  .couple-script {
+    font-size: clamp(2.7rem, 9.5vw, 3.7rem);
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 350px) {
+  .couple-script {
+    font-size: 2.5rem;
+  }
+}
+
+.save-date-open {
+  border-radius: 0;
+  background: transparent;
+  color: #536448;
+  cursor: pointer;
+}
+
+.save-date-open:hover {
+  background-color: #596b4d;
+  border-color: #596b4d;
+  color: #fffdf5;
+}
+
+.save-date-open:active {
+  background-color: #46583d;
+  color: #fffdf5;
+}
+
+
+/* =========================================
+   HERO - CINEMATIC EDITORIAL LAYOUT
+========================================= */
+
+.hero-section {
+  isolation: isolate;
+  min-height: 100svh;
+  background: #263322;
+}
+
+/* Family introduction */
+
+.hero-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .28em;
+  line-height: 1.8;
+  color: rgba(248, 245, 235, .92);
+}
+
+/* Couple names */
+
+.hero-couple-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+
+  font-family: var(--font-couple), cursive;
+  font-size: clamp(4.5rem, 9vw, 7rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+
+  color: #fffdf3;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .15);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ampersand */
+
+.hero-ampersand {
+  font-family: 'Playfair Display', serif;
+  font-size: .38em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--butter);
+  margin-inline: 2px;
+}
+
+/* Date */
+
+.hero-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  line-height: 1.8;
+  color: rgba(248, 245, 235, .96);
+}
+
+/* Invitation paragraph */
+
+.hero-description {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.9;
+  color: rgba(248, 245, 235, .93);
+}
+
+/* Decorative ornament */
+
+.hero-ornament {
+  font-family: 'Italiana', serif;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--butter);
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 767px) {
+
+  .hero-section {
+    min-height: 100svh;
+  }
+
+  .hero-couple-names {
+    justify-content: center;
+    gap: 0 8px;
+    font-size: clamp(3.8rem, 11.5vw, 5.2rem);
+    line-height: 1.3;
+  }
+
+  .hero-eyebrow {
+    font-size: 8px;
+    letter-spacing: .23em;
+  }
+
+  .hero-date {
+    font-size: 9px;
+    letter-spacing: .15em;
+  }
+
+  .hero-description {
+    max-width: 350px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+/* Smaller mobile devices */
+
+@media (max-width: 380px) {
+
+  .hero-couple-names {
+    font-size: clamp(3.2rem, 11vw, 3.8rem);
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .hero-eyebrow {
+    font-size: 7px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================
+   STORY SECTION
+   Editorial Wedding Aesthetic
+========================================= */
+
+.story-section {
+  isolation: isolate;
+}
+
+/* =========================================
+   PHOTOGRAPH COMPOSITION
+========================================= */
+
+.story-image-composition {
+  padding-right: 8px;
+  padding-top: 8px;
+}
+
+.story-image {
+  border-radius: 210px 210px 2px 2px;
+  box-shadow: 0 24px 65px rgba(48, 54, 39, .12);
+}
+
+.story-image-outline {
+  border-radius: 210px 210px 2px 2px;
+}
+
+.story-image-decoration {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   STORY HEADING
+========================================= */
+
+.story-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+
+.story-heading span {
+  display: block;
+  font-family: var(--font-couple), cursive;
+  font-size: 1.13em;
+  letter-spacing: 0;
+  color: var(--sage-dark);
+  line-height: 1.35;
+}
+
+/* =========================================
+   STORY PARAGRAPHS
+========================================= */
+
+.story-paragraph {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.1;
+  letter-spacing: .005em;
+  color: var(--muted);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1023px) {
+  .story-copy {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 767px) {
+  .story-section {
+    padding-top: 90px;
+    padding-bottom: 110px;
+  }
+
+  .story-image-composition {
+    max-width: 350px;
+  }
+
+  .story-heading {
+    font-size: clamp(3rem, 10vw, 4rem);
+  }
+
+  .story-paragraph {
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .story-copy {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .story-image-composition {
+    max-width: 290px;
+  }
+
+  .story-heading {
+    font-size: 2.8rem;
+  }
+
+  .story-paragraph {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .story-image {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   STORY SECTION - CENTERED COMPOSITION FIX
+========================================= */
+
+.story-section {
+  width: 100%;
+  overflow: hidden;
+}
+
+.story-section > .section-shell {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.story-section .story-photo-composition {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.story-section .story-heading {
+  text-align: center;
+}
+
+.story-section .story-paragraph {
+  text-align: center;
+}
+
+/* Mobile alignment */
+
+@media (max-width: 767px) {
+  .story-section > .section-shell {
+    width: calc(100% - 40px);
+    margin-inline: auto;
+  }
+
+  .story-section .story-photo-composition {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .story-section .story-content {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .story-section .story-heading {
+    font-size: clamp(3rem, 10vw, 4rem);
+  }
+
+  .story-section .story-paragraph {
+    font-size: 13px;
+    line-height: 1.95;
+  }
+}
+
+
+/* =========================================
+   STORY SECTION - FINAL STYLES
+========================================= */
+
+.story-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+}
+
+.story-section > .section-shell {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* =========================================
+   COUPLE IMAGE
+========================================= */
+
+.story-image-container {
+  position: relative;
+  width: 100%;
+}
+
+.story-image-reveal {
+  display: block;
+  width: 100%;
+  max-width: 410px;
+  margin-inline: auto;
+}
+
+.story-photo-composition {
+  width: 100%;
+  margin-inline: auto;
+  padding: 10px 10px 0 0;
+}
+
+.story-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 220px 220px 2px 2px;
+  background: #dce0d3;
+  box-shadow: 0 25px 65px rgba(48, 54, 39, .12);
+}
+
+.story-photo-outline {
+  border: 1px solid rgba(139, 159, 123, .48);
+  border-radius: 220px 220px 2px 2px;
+}
+
+/* =========================================
+   STORY TYPOGRAPHY
+========================================= */
+
+.story-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.4rem, 5.5vw, 5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  color: #33372d;
+  text-align: center;
+}
+
+.story-heading-script {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-couple), cursive;
+  font-size: 1.2em;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #596B4D;
+}
+
+.story-paragraph {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.05;
+  letter-spacing: .005em;
+  color: #77796e;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .story-section {
+    padding-top: 80px;
+    padding-bottom: 85px;
+  }
+
+  .story-section > .section-shell {
+    width: calc(100% - 40px);
+    margin-inline: auto;
+  }
+
+  .story-image-reveal {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  .story-photo-composition {
+    width: 100%;
+    padding: 7px 7px 0 0;
+  }
+
+  .story-photo {
+    border-radius: 175px 175px 2px 2px;
+  }
+
+  .story-photo-outline {
+    border-radius: 175px 175px 2px 2px;
+  }
+
+  .story-heading {
+    font-size: clamp(3rem, 10vw, 4rem);
+  }
+
+  .story-heading-script {
+    font-size: 1.16em;
+  }
+
+  .story-paragraph {
+    font-size: 13px;
+    line-height: 1.95;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .story-image-reveal {
+    max-width: 290px;
+  }
+
+  .story-heading {
+    font-size: 2.8rem;
+  }
+
+  .story-paragraph {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .story-photo img {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   BRIDE & GROOM SECTIONS
+========================================= */
+
+.couple-section {
+  isolation: isolate;
+}
+
+/* Portrait */
+
+.couple-portrait {
+  padding: 10px 10px 0 0;
+}
+
+.couple-portrait-image {
+  border-radius: 220px 220px 2px 2px;
+  background: #dce0d3;
+  box-shadow: 0 25px 65px rgba(48, 54, 39, .12);
+}
+
+.couple-portrait-outline {
+  border: 1px solid rgba(139, 159, 123, .48);
+  border-radius: 220px 220px 2px 2px;
+}
+
+/* Names */
+
+.couple-person-name {
+  font-family: var(--font-couple), cursive;
+  font-size: clamp(5rem, 8vw, 7.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: #596B4D;
+}
+
+/* Description */
+
+.couple-description {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 2.05;
+  letter-spacing: .005em;
+  color: #77796e;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+  .couple-section {
+    padding-top: 85px;
+    padding-bottom: 95px;
+  }
+
+  .couple-section .section-shell {
+    width: calc(100% - 44px);
+  }
+
+  .couple-portrait {
+    max-width: 340px;
+  }
+
+  .couple-portrait-image {
+    border-radius: 175px 175px 2px 2px;
+  }
+
+  .couple-portrait-outline {
+    border-radius: 175px 175px 2px 2px;
+  }
+
+  .couple-person-name {
+    font-size: clamp(4.5rem, 16vw, 6rem);
+  }
+
+  .couple-description {
+    font-size: 13px;
+    line-height: 1.95;
+  }
+}
