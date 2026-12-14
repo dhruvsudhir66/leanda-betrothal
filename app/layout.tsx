@@ -15,7 +15,7 @@ const siteUrl =
   'https://la-wedding-invitation.dhruvsudhir123.workers.dev';
 
 const shareImage =
-  'https://la-wedding-invitation.dhruvsudhir123.workers.dev/images/og-betrothal.jpg';
+  'https://la-wedding-invitation.dhruvsudhir123.workers.dev/images/og-betrothal-collage.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
