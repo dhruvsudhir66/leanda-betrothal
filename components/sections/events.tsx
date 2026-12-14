@@ -199,7 +199,7 @@ export function Events() {
           <EventCard
             number="01"
             title="Betrothal Ceremony"
-            venue="St. Assisi Church"
+            venue="St. Francis Assisi Church"
             address="Thuruthipuram"
             time="4:00 PM"
             date={date}

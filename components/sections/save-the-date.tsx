@@ -58,7 +58,7 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
           bg-cover bg-[center_54%]
         "
         style={{
-          backgroundImage: "url('/images/cover-optimized.webp')",
+          backgroundImage: "url('/images/cover.webp')",
         }}
         aria-hidden="true"
       />
@@ -320,16 +320,19 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
 
             {/* COUPLE NAMES */}
 
-            <h1 className="
-              couple-script mt-2 w-full
-              text-[clamp(2.2rem,9vw,4rem)]
-              leading-tight
-              sm:mt-5
-            ">
-              {wedding.bride}{" "}
-              <span className="couple-ampersand">&</span>{" "}
-              {wedding.groom}
-            </h1>
+<h1 className="
+  couple-script mt-2 w-full
+  text-[clamp(2.2rem,9vw,4rem)]
+  leading-tight
+  sm:mt-5
+">
+  {wedding.bride}{" "}
+  <span className="couple-ampersand">&</span>{" "}
+  <span>
+    <span className="groom-initial">A</span>
+    {wedding.groom.slice(1)}
+  </span>
+</h1>
 
             <p className="
               mt-1 font-italiana

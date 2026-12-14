@@ -1,5 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Allura&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Ballet&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap');
 
 @import 'tailwindcss';
 
@@ -883,4 +885,42 @@ body {
     font-size: 13px;
     line-height: 1.95;
   }
+}
+
+
+
+.groom-initial {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 400;
+  color: #596b4d;
+  -webkit-text-stroke: 0;
+  display: inline-block;
+  vertical-align: 0.02em;
+  margin-right: -0.015em;
+}
+
+.groom-initial-hero {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.88em;
+  color: "#FFFDF3";
+  -webkit-text-stroke: 0;
+  display: inline-block;
+  vertical-align: 0.02em;
+  margin-right: -0.015em;
+}
+
+.groom-initial-couple{
+    font-family: 'Cormorant Garamond', serif !important;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 200 !important;
+  color: #596b4d;
+  -webkit-text-stroke: 0;
+  display: inline-block;
+  vertical-align: 0.02em;
+  margin-right: -0.015em;
 }

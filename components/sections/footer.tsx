@@ -62,9 +62,31 @@ export function Footer() {
           <span className="h-px flex-1 bg-[#B5A36D]/30" />
         </div>
 
-        <p className="mt-6 font-italiana text-[9px] tracking-[.2em] text-[#8B9F7B]">
-          {wedding.location.toUpperCase()}
-        </p>
+        {/* Wyvernstack credit */}
+        <div className="mt-6 flex flex-col items-center gap-2">
+          <p className="text-[9px] tracking-[.16em] text-[#77796E]">
+            CRAFTED WITH CARE BY
+          </p>
+
+          <a
+            href="https://wyvernstack.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-italiana text-[11px] tracking-[.2em] text-[#596B4D] transition-opacity hover:opacity-65"
+          >
+            WYVERNSTACK
+          </a>
+
+          <a
+            href="https://www.instagram.com/wyvernstack/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Wyvernstack on Instagram"
+            className="mt-1 text-[10px] tracking-[.08em] text-[#8B9F7B] transition-colors hover:text-[#596B4D]"
+          >
+            Instagram
+          </a>
+        </div>
 
       </div>
     </footer>

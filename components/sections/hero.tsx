@@ -1,13 +1,17 @@
+"use client";
 
-'use client';
+import Image from "next/image";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
+import { useRef } from "react";
 
-import Image from 'next/image';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { useRef } from 'react';
-
-import { Reveal } from '@/components/ui/reveal';
-import { Monogram } from '@/components/ui/monogram';
-import { wedding } from '@/config/wedding';
+import { Reveal } from "@/components/ui/reveal";
+import { Monogram } from "@/components/ui/monogram";
+import { wedding } from "@/config/wedding";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -15,19 +19,19 @@ export function Hero() {
 
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start start', 'end start'],
+    offset: ["start start", "end start"],
   });
 
   const imageY = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, reduceMotion ? 0 : 65]
+    [0, reduceMotion ? 0 : 65],
   );
 
   const imageScale = useTransform(
     scrollYProgress,
     [0, 1],
-    [1.02, reduceMotion ? 1.02 : 1.09]
+    [1.02, reduceMotion ? 1.02 : 1.09],
   );
 
   return (
@@ -37,7 +41,6 @@ export function Hero() {
       aria-label="Leanda and Anjo's betrothal"
       className="hero-section relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#263322] text-[#F8F5EB]"
     >
-
       {/* ======================================
           BACKGROUND PHOTOGRAPH
       ======================================= */}
@@ -82,7 +85,6 @@ export function Hero() {
       ======================================= */}
 
       <div className="relative z-10 flex flex-col items-center px-5 pt-[6vh] text-center sm:pt-[7vh]">
-
         {/* Monogram */}
         <Reveal>
           <div className="flex justify-center">
@@ -92,9 +94,7 @@ export function Hero() {
 
         {/* Family introduction */}
         <Reveal delay={0.15}>
-          <p className="hero-eyebrow mt-5">
-            TOGETHER WITH THEIR FAMILIES
-          </p>
+          <p className="hero-eyebrow mt-5">TOGETHER WITH THEIR FAMILIES</p>
         </Reveal>
 
         {/* Betrothal label */}
@@ -109,7 +109,6 @@ export function Hero() {
             <span className="h-px w-7 bg-[#F7E7A7]/70 sm:w-10" />
           </div>
         </Reveal>
-
       </div>
 
       {/* ======================================
@@ -118,23 +117,22 @@ export function Hero() {
           Keep this area free from text.
       ======================================= */}
 
-      <div
-        aria-hidden="true"
-        className="relative min-h-0 flex-1"
-      />
+      <div aria-hidden="true" className="relative min-h-0 flex-1" />
 
       {/* ======================================
           BOTTOM CONTENT
       ======================================= */}
 
       <div className="relative z-10 flex flex-col items-center px-5 pb-[7vh] text-center sm:px-8 sm:pb-[7vh]">
-
         {/* Couple names */}
         <Reveal delay={0.15}>
           <h1 className="hero-couple-names justify-center">
             <span>{wedding.bride}</span>
-            <span className="hero-ampersand">&</span>
-            <span>{wedding.groom}</span>
+            <span className="hero-ampersand">&nbsp;&</span>
+            <span>
+              <span className="groom-initial-hero">A</span>
+              {wedding.groom.slice(1)}
+            </span>
           </h1>
         </Reveal>
 
@@ -143,9 +141,7 @@ export function Hero() {
           <div className="mt-5 flex items-center justify-center gap-4">
             <span className="h-px w-8 bg-[#F7E7A7]/60" />
 
-            <p className="hero-date">
-              {wedding.dateLabel.toUpperCase()}
-            </p>
+            <p className="hero-date">{wedding.dateLabel.toUpperCase()}</p>
 
             <span className="h-px w-8 bg-[#F7E7A7]/60" />
           </div>
@@ -154,9 +150,8 @@ export function Hero() {
         {/* Invitation message */}
         <Reveal delay={0.35}>
           <p className="hero-description mt-5 max-w-[440px]">
-            With grateful hearts, we invite you to join us
-            as we celebrate a beautiful beginning and
-            the promise of a lifetime together.
+            With grateful hearts, we invite you to join us as we celebrate a
+            beautiful beginning and the promise of a lifetime together.
           </p>
         </Reveal>
 
@@ -170,7 +165,6 @@ export function Hero() {
             <span className="h-px w-8 bg-[#F7E7A7]/55" />
           </div>
         </Reveal>
-
       </div>
 
       {/* ======================================
@@ -182,7 +176,6 @@ export function Hero() {
           LEANDA & ANJO · A CELEBRATION OF LOVE
         </p>
       </div>
-
     </section>
   );
 }

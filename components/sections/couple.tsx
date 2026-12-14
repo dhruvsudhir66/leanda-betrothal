@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -73,11 +72,13 @@ function Polaroid({
       `}
     >
       {/* Photograph */}
-      <div className="
+      <div
+        className="
         relative aspect-[4/5]
         w-full overflow-hidden
         bg-[#E9E5D8]
-      ">
+      "
+      >
         <Image
           src={src}
           alt={alt}
@@ -181,42 +182,48 @@ function Person({
 
       {/* MAIN CONTENT */}
       <div className="section-shell relative z-10">
-
         {/* SECTION NUMBER */}
         <Reveal className="mb-10 text-center sm:mb-14">
-          <p className="
+          <p
+            className="
             font-italiana text-[10px]
             tracking-[.35em] text-[#8B9F7B]
-          ">
+          "
+          >
             {number}
             <span className="mx-3 text-[#B5A36D]">/</span>
             {kind.toUpperCase()}
           </p>
 
-          <div className="
+          <div
+            className="
             mx-auto mt-4 flex items-center
             justify-center gap-3
-          ">
+          "
+          >
             <span className="h-px w-8 bg-[#B5A36D]/45" />
 
-            <span className="
+            <span
+              className="
               h-1.5 w-1.5 rotate-45
               border border-[#B5A36D]/70
-            " />
+            "
+            />
 
             <span className="h-px w-8 bg-[#B5A36D]/45" />
           </div>
         </Reveal>
 
         {/* THREE-PHOTO OVERLAPPING SCRAPBOOK */}
-        <div className="
+        <div
+          className="
           relative mx-auto
           w-full max-w-[850px]
           h-[390px]
           sm:h-[530px]
           lg:h-[590px]
-        ">
-
+        "
+        >
           {/* LARGE CENTRAL PHOTO - BACK LAYER */}
           <Polaroid
             src={images[1]}
@@ -258,71 +265,86 @@ function Person({
               sm:w-[36%]
             "
           />
-
         </div>
 
         {/* NAME AND PERSONAL DETAILS */}
-        <Reveal className="
+        <Reveal
+          className="
           relative mx-auto mt-5
           max-w-[600px] text-center
           sm:mt-8
-        ">
-
-          <p className="
+        "
+        >
+          <p
+            className="
             font-italiana text-[9px]
             tracking-[.3em] text-[#8B9F7B]
-          ">
-            {isBride
-              ? "INTRODUCING THE BRIDE"
-              : "INTRODUCING THE GROOM"}
+          "
+          >
+            {isBride ? "INTRODUCING THE BRIDE" : "INTRODUCING THE GROOM"}
           </p>
 
-          <h2 className="
-            couple-person-name mt-2
-            text-[58px] leading-[1.12]
-            text-[#596B4D]
-            sm:mt-3 sm:text-[72px]
-            lg:text-[80px]
-          ">
-            {name}
+          <h2
+            className="
+  couple-person-name mt-2
+  text-[58px] leading-[1.12]
+  text-[#596B4D]
+  sm:mt-3 sm:text-[72px]
+  lg:text-[80px]
+"
+          >
+            {isBride ? (
+              name
+            ) : (
+              <>
+                <span className="groom-initial-couple">A</span>
+                {name.slice(1)}
+              </>
+            )}
           </h2>
 
           {/* FINE ORNAMENT */}
-          <div className="
+          <div
+            className="
             mx-auto mt-4 flex items-center
             justify-center gap-3
-          ">
+          "
+          >
             <span className="h-px w-10 bg-[#B5A36D]/40" />
 
-            <span className="
+            <span
+              className="
               h-1.5 w-1.5 rotate-45
               border border-[#B5A36D]/70
-            " />
+            "
+            />
 
             <span className="h-px w-10 bg-[#B5A36D]/40" />
           </div>
 
           {/* PARENTS */}
-          <p className="
+          <p
+            className="
             mx-auto mt-3 max-w-[460px]
             font-italiana text-[11px]
             leading-7 tracking-[.08em]
             text-[#77796E] sm:text-xs
-          ">
+          "
+          >
             {parents}
           </p>
 
           {/* DESCRIPTION */}
-          <p className="
+          <p
+            className="
             mx-auto mt-3 max-w-[430px]
             text-[13px] leading-[2]
             text-[#686B60] sm:text-sm
-          ">
+          "
+          >
             {description}
           </p>
-
         </Reveal>
-
       </div>
     </section>
   );
