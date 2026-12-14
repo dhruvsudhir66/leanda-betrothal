@@ -11,9 +11,11 @@ const coupleFont = Great_Vibes({
 });
 
 // Replace this with the actual deployed betrothal website URL.
-const siteUrl = 'https://wyvernstack.com';
+const siteUrl =
+  'https://la-wedding-invitation.dhruvsudhir123.workers.dev';
 
-const shareImage = '/images/cover-optimized.webp';
+const shareImage =
+  'https://la-wedding-invitation.dhruvsudhir123.workers.dev/images/cover-optimized.webp';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
