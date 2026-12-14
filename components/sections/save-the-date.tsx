@@ -52,7 +52,7 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
 
       <div className="absolute inset-0 -z-0" aria-hidden="true">
         <Image
-          src="/images/cover.webp"
+          src="/images/cover-optimized.webp"
           alt=""
           fill
           priority
