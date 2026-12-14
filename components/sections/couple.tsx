@@ -358,8 +358,8 @@ export function Couple() {
         number="01"
         kind="the bride"
         name="Leanda"
-        parents="Daughter of Late Varghese Kudiyirikkal & Mrs. Ancy Varghese"
-        description="Loves good conversations, family moments, little adventures and making memories along the way."
+        parents="Daughter of  Late Varghese Kudiyirikkal and Mrs. Ancy Varghese, sister to Loyed Varghese, and blessed to have Aneena as part of our family."
+        description="Forever grateful for the love, values and cherished memories that make my family my greatest blessing."
         images={[
           "/images/bride-2.webp",
           "/images/bride-1.webp",

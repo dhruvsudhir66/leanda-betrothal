@@ -27,7 +27,11 @@ const weddingColors = [
     hex: "#8B9F7B",
   },
   {
-    name: "Ivory",
+    name: "Olive Green",
+    hex: "#596B4D",
+  },
+  {
+    name: "Ivory White",
     hex: "#F8F5EB",
   },
 ];
