@@ -66,14 +66,13 @@ function Polaroid({
         absolute
         bg-[#FFFDF7]
         p-[6px] pb-[18px]
-        shadow-[0_10px_28px_rgba(43,48,34,0.16)]
+        shadow-[0_10px_28px_rgba(43,48,34,0.18)]
         ring-1 ring-[#B5A36D]/25
         sm:p-[10px] sm:pb-[26px]
         ${className}
       `}
     >
       {/* Photograph */}
-
       <div className="
         relative aspect-[4/5]
         w-full overflow-hidden
@@ -84,17 +83,20 @@ function Polaroid({
           alt={alt}
           fill
           sizes="
-            (max-width: 640px) 40vw,
-            (max-width: 1024px) 35vw,
-            340px
+            (max-width: 640px) 60vw,
+            (max-width: 1024px) 45vw,
+            400px
           "
           quality={85}
-          className="object-cover"
+          className="
+            object-cover
+            transition-transform duration-700
+            ease-out
+          "
         />
       </div>
 
       {/* Translucent paper tape */}
-
       <div
         aria-hidden="true"
         className="
@@ -134,7 +136,6 @@ function Person({
       "
     >
       {/* BRIDE DECORATION */}
-
       {isBride && (
         <div
           aria-hidden="true"
@@ -157,7 +158,6 @@ function Person({
       )}
 
       {/* GROOM DECORATION */}
-
       {!isBride && (
         <div
           aria-hidden="true"
@@ -180,11 +180,9 @@ function Person({
       )}
 
       {/* MAIN CONTENT */}
-
       <div className="section-shell relative z-10">
 
         {/* SECTION NUMBER */}
-
         <Reveal className="mb-10 text-center sm:mb-14">
           <p className="
             font-italiana text-[10px]
@@ -210,63 +208,64 @@ function Person({
           </div>
         </Reveal>
 
-        {/* THREE-PHOTO SCRAPBOOK COLLAGE */}
-
+        {/* THREE-PHOTO OVERLAPPING SCRAPBOOK */}
         <div className="
           relative mx-auto
-          w-full max-w-[820px]
+          w-full max-w-[850px]
           h-[390px]
-          sm:h-[470px]
-          lg:h-[500px]
+          sm:h-[530px]
+          lg:h-[590px]
         ">
 
-          {/* LEFT PHOTOGRAPH */}
-
-          <Polaroid
-            src={images[0]}
-            alt={`${name} photograph 1`}
-            rotation={-5}
-            delay={0.1}
-            className="
-              left-0 top-[18%]
-              z-10 w-[40%]
-            "
-          />
-
-          {/* CENTRAL PHOTOGRAPH */}
-
+          {/* LARGE CENTRAL PHOTO - BACK LAYER */}
           <Polaroid
             src={images[1]}
             alt={`${name} portrait`}
-            rotation={1.5}
+            rotation={0}
             delay={0.2}
             className="
-              left-[30%] top-0
-              z-30 w-[40%]
+              left-1/2 top-[2%]
+              z-10 w-[58%]
+              -translate-x-1/2
+              sm:top-0 sm:w-[56%]
             "
           />
 
-          {/* RIGHT PHOTOGRAPH */}
+          {/* LEFT PHOTO - FRONT LAYER */}
+          <Polaroid
+            src={images[0]}
+            alt={`${name} photograph 1`}
+            rotation={-7}
+            delay={0.1}
+            className="
+              left-0 top-[29%]
+              z-20 w-[38%]
+              sm:left-[2%] sm:top-[25%]
+              sm:w-[36%]
+            "
+          />
 
+          {/* RIGHT PHOTO - FRONT LAYER */}
           <Polaroid
             src={images[2]}
             alt={`${name} photograph 3`}
-            rotation={5}
+            rotation={7}
             delay={0.3}
             className="
-              right-0 top-[18%]
-              z-20 w-[40%]
+              right-0 top-[29%]
+              z-20 w-[38%]
+              sm:right-[2%] sm:top-[25%]
+              sm:w-[36%]
             "
           />
 
         </div>
 
         {/* NAME AND PERSONAL DETAILS */}
-
         <Reveal className="
-          relative mx-auto mt-8
+          relative mx-auto mt-5
           max-w-[600px] text-center
-          sm:mt-12
+          sm:mt-8
         ">
 
           <p className="
@@ -289,7 +288,6 @@ function Person({
           </h2>
 
           {/* FINE ORNAMENT */}
-
           <div className="
             mx-auto mt-4 flex items-center
             justify-center gap-3
@@ -305,7 +303,6 @@ function Person({
           </div>
 
           {/* PARENTS */}
-
           <p className="
             mx-auto mt-3 max-w-[460px]
             font-italiana text-[11px]
@@ -316,7 +313,6 @@ function Person({
           </p>
 
           {/* DESCRIPTION */}
-
           <p className="
             mx-auto mt-3 max-w-[430px]
             text-[13px] leading-[2]
@@ -336,7 +332,6 @@ export function Couple() {
   return (
     <>
       {/* BRIDE */}
-
       <Person
         number="01"
         kind="the bride"
@@ -351,7 +346,6 @@ export function Couple() {
       />
 
       {/* GROOM */}
-
       <Person
         number="02"
         kind="the groom"

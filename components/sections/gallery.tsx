@@ -10,32 +10,32 @@ const galleryImages = [
   {
     src: "/images/couple-2.webp",
     alt: "A moment together",
-    rotation: "-1.8deg",
+    rotation: "-3deg",
   },
   {
     src: "/images/countdown-couple.webp",
     alt: "A favourite memory",
-    rotation: "1.5deg",
+    rotation: "2deg",
   },
   {
     src: "/images/story.webp",
     alt: "A moment to remember",
-    rotation: "1deg",
+    rotation: "-2deg",
   },
   {
     src: "/images/hero.webp",
     alt: "Together in a beautiful moment",
-    rotation: "-1.5deg",
+    rotation: "3deg",
   },
   {
     src: "/images/couple-6-optimized.webp",
     alt: "A beautiful moment together",
-    rotation: "-1deg",
+    rotation: "-2deg",
   },
   {
     src: "/images/couple-7.webp",
     alt: "A beautiful moment together",
-    rotation: "1.8deg",
+    rotation: "2deg",
   },
 ];
 
@@ -43,129 +43,122 @@ function Polaroid({
   src,
   alt,
   rotation,
-  delay = 0,
+  index,
 }: {
   src: string;
   alt: string;
   rotation: string;
-  delay?: number;
+  index: number;
 }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <Reveal delay={delay}>
-      <motion.div
-        initial={
-          reduceMotion
-            ? false
-            : { opacity: 0, y: 24, rotate: 0 }
-        }
-        whileInView={{
-          opacity: 1,
-          y: 0,
-          rotate: rotation,
-        }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{
-          duration: 0.85,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        whileHover={
-          reduceMotion
-            ? undefined
-            : {
-                y: -5,
-                rotate: "0deg",
-                scale: 1.025,
-                transition: { duration: 0.3 },
-              }
-        }
-        className="
-          group relative mx-auto
-          w-full max-w-[310px]
-          bg-[#FFFDF7]
-          p-[7px] pb-[7px]
-          shadow-[0_8px_24px_rgba(65,67,49,0.13)]
-          ring-1 ring-[#B5A36D]/20
-          sm:p-[10px]
-        "
-      >
-        {/* Photograph */}
-        <div className="
-          relative aspect-[4/5]
-          w-full overflow-hidden
-          bg-[#E9E5D8]
-        ">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes="
-              (max-width: 640px) 44vw,
-              (max-width: 1024px) 40vw,
-              310px
-            "
-            quality={90}
-            className="
-              object-cover
-              transition-transform duration-700
-              ease-out group-hover:scale-[1.035]
-            "
-          />
-        </div>
-
-        {/* Translucent paper tape */}
-        <div
-          aria-hidden="true"
+    <motion.div
+      initial={
+        reduceMotion
+          ? false
+          : {
+              opacity: 0,
+              y: 24,
+              rotate: 0,
+            }
+      }
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        rotate: rotation,
+      }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.75,
+        delay: index * 0.09,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={
+        reduceMotion
+          ? undefined
+          : {
+              y: -8,
+              rotate: "0deg",
+              scale: 1.04,
+              zIndex: 20,
+              transition: { duration: 0.3 },
+            }
+      }
+      className="
+        group relative
+        w-full
+        bg-[#FFFDF7]
+        p-[6px] pb-[16px]
+        shadow-[0_7px_22px_rgba(65,67,49,0.15)]
+        ring-1 ring-[#B5A36D]/25
+        sm:p-[9px] sm:pb-[22px]
+      "
+    >
+      {/* Photograph */}
+      <div className="
+        relative aspect-[4/5]
+        w-full overflow-hidden
+        bg-[#E9E5D8]
+      ">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="
+            (max-width: 640px) 43vw,
+            (max-width: 1024px) 28vw,
+            260px
+          "
+          quality={90}
           className="
-            pointer-events-none absolute
-            -top-[9px] left-1/2 z-10
-            h-[23px] w-[76px]
-            -translate-x-1/2 rotate-[-5deg]
-            border-x border-white/30
-            bg-[#E9E5D8]/75
-            shadow-[0_2px_5px_rgba(65,67,49,0.08)]
-            backdrop-blur-[2px]
-            sm:-top-[11px]
-            sm:h-[27px] sm:w-[94px]
+            object-cover
+            transition-transform duration-700
+            ease-out group-hover:scale-[1.05]
           "
         />
-      </motion.div>
-    </Reveal>
+      </div>
+
+      {/* Paper tape */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute
+          -top-[7px] left-1/2 z-10
+          h-[19px] w-[55px]
+          -translate-x-1/2 -rotate-6
+          border-x border-white/40
+          bg-[#E9E5D8]/80
+          shadow-sm backdrop-blur-[2px]
+          sm:-top-[10px]
+          sm:h-[25px] sm:w-[82px]
+        "
+      />
+    </motion.div>
   );
 }
 
 export function Gallery() {
-  const reduceMotion = useReducedMotion();
-
-  const leftColumn = galleryImages.filter((_, index) =>
-    [0, 2, 4].includes(index)
-  );
-
-  const rightColumn = galleryImages.filter((_, index) =>
-    [1, 3, 5].includes(index)
-  );
-
   return (
     <section
       id="gallery"
       className="
         relative isolate overflow-hidden
         bg-[#F8F5EB]
-        px-4 py-16
-        sm:px-8 sm:py-20
-        lg:py-24
+        px-4 py-12
+        sm:px-8 sm:py-16
+        lg:py-20
       "
     >
-      {/* Soft sage background wash */}
+      {/* Soft background wash */}
       <div
         aria-hidden="true"
         className="
           pointer-events-none absolute
-          -left-40 top-[15%]
-          h-[420px] w-[420px]
+          -left-40 top-[10%]
+          h-[350px] w-[350px]
           rounded-full bg-[#8B9F7B]/10
-          blur-[110px]
+          blur-[100px]
         "
       />
 
@@ -173,17 +166,17 @@ export function Gallery() {
         aria-hidden="true"
         className="
           pointer-events-none absolute
-          -right-40 bottom-[10%]
-          h-[420px] w-[420px]
+          -right-40 bottom-[5%]
+          h-[350px] w-[350px]
           rounded-full bg-[#B5A36D]/10
-          blur-[110px]
+          blur-[100px]
         "
       />
 
       <div className="section-shell relative z-10">
 
-        {/* Gallery heading */}
-        <Reveal className="mb-14 text-center sm:mb-20">
+        {/* Heading */}
+        <Reveal className="mb-9 text-center sm:mb-12">
 
           <p className="
             font-italiana text-[10px]
@@ -216,71 +209,81 @@ export function Gallery() {
 
         </Reveal>
 
-        {/* Asymmetrical scrapbook collage */}
+        {/* POLAROID FILMSTRIP */}
         <div className="
-          mx-auto grid max-w-[850px]
-          grid-cols-2 items-start
-          gap-x-4 gap-y-0
-          sm:gap-x-9
-          lg:gap-x-14
+          relative mx-auto
+          max-w-[1050px]
         ">
 
-          {/* LEFT COLUMN */}
-          <div className="flex flex-col gap-10 sm:gap-14">
-
-            {leftColumn.map((photo, index) => (
+          {/* Desktop horizontal strip */}
+          <div className="
+            hidden md:flex
+            items-center justify-center
+            px-5 py-12
+          ">
+            {galleryImages.map((photo, index) => (
               <div
                 key={photo.src}
                 className={`
-                  ${index === 1 ? "translate-x-1 sm:translate-x-3" : ""}
-                  ${index === 2 ? "-translate-y-1 sm:-translate-y-2" : ""}
+                  relative w-[18%] max-w-[190px]
+                  shrink-0
+                  ${index % 2 === 0
+                    ? "translate-y-5"
+                    : "-translate-y-5"}
+                  ${index > 0 ? "-ml-5 lg:-ml-7" : ""}
                 `}
+                style={{ zIndex: index + 1 }}
               >
                 <Polaroid
                   src={photo.src}
                   alt={photo.alt}
                   rotation={photo.rotation}
-                  delay={index * 0.12}
+                  index={index}
                 />
               </div>
             ))}
-
           </div>
 
-          {/* RIGHT COLUMN */}
+          {/* Mobile staggered strip */}
           <div className="
-            flex flex-col gap-10
-            pt-12 sm:gap-14 sm:pt-20
+            grid grid-cols-2
+            items-start gap-x-3 gap-y-5
+            px-1 py-3
+            md:hidden
           ">
-
-            {rightColumn.map((photo, index) => (
+            {galleryImages.map((photo, index) => (
               <div
                 key={photo.src}
                 className={`
-                  ${index === 0 ? "translate-x-1 sm:translate-x-3" : ""}
-                  ${index === 1 ? "-translate-x-1 sm:-translate-x-3" : ""}
+                  relative
+                  ${index % 2 === 1 ? "translate-y-7" : ""}
+                  ${index === 2 ? "translate-x-1" : ""}
+                  ${index === 5 ? "-translate-x-1" : ""}
                 `}
               >
                 <Polaroid
                   src={photo.src}
                   alt={photo.alt}
                   rotation={photo.rotation}
-                  delay={0.15 + index * 0.12}
+                  index={index}
                 />
               </div>
             ))}
-
           </div>
 
         </div>
 
-        {/* Subtle closing ornament */}
-        <Reveal className="mt-16 flex justify-center sm:mt-20">
+        {/* Closing ornament */}
+        <Reveal className="mt-9 flex justify-center sm:mt-12">
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-[#B5A36D]/45" />
-            <span className="font-display text-xl text-[#8B9F7B]">
+
+            <span className="
+              font-display text-xl text-[#8B9F7B]
+            ">
               &amp;
             </span>
+
             <span className="h-px w-10 bg-[#B5A36D]/45" />
           </div>
         </Reveal>
