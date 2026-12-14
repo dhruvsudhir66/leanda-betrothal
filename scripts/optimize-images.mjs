@@ -1,80 +1,31 @@
 
 import sharp from "sharp";
-import {
-  readdir,
-  mkdir,
-  stat,
-} from "node:fs/promises";
+import { stat } from "node:fs/promises";
 import path from "node:path";
 
-const inputDir = path.resolve("public/images");
-const outputDir = path.resolve("public/optimized-images");
+const inputPath = path.resolve("public/images/couple-6.webp");
+const outputPath = path.resolve("public/images/couple-6-optimized.webp");
 
-await mkdir(outputDir, { recursive: true });
+const original = await stat(inputPath);
 
-const supported = [".jpg", ".webp", ".webp"];
+await sharp(inputPath)
+  .resize({
+    width: 1920,
+    height: 1920,
+    fit: "inside",
+    withoutEnlargement: true,
+  })
+  .webp({
+    quality: 75,
+    effort: 6,
+  })
+  .toFile(outputPath);
 
-async function processDirectory(directory, relative = "") {
-  const entries = await readdir(directory, {
-    withFileTypes: true,
-  });
+const optimized = await stat(outputPath);
+const saved = (1 - optimized.size / original.size) * 100;
 
-  for (const entry of entries) {
-    const sourcePath = path.join(directory, entry.name);
-    const relativePath = path.join(relative, entry.name);
-
-    if (entry.isDirectory()) {
-      await processDirectory(sourcePath, relativePath);
-      continue;
-    }
-
-    const extension = path.extname(entry.name).toLowerCase();
-
-    if (!supported.includes(extension)) continue;
-
-    const outputRelative = path.join(
-      relative,
-      `${path.basename(entry.name, extension)}.webp`
-    );
-
-    const outputPath = path.join(outputDir, outputRelative);
-
-    await mkdir(path.dirname(outputPath), {
-      recursive: true,
-    });
-
-    const original = await stat(sourcePath);
-
-    await sharp(sourcePath)
-      .rotate()
-      .resize({
-        width: 2000,
-        height: 2000,
-        fit: "inside",
-        withoutEnlargement: true,
-      })
-      .webp({
-        quality: 82,
-        effort: 5,
-        alphaQuality: 90,
-      })
-      .toFile(outputPath);
-
-    const optimized = await stat(outputPath);
-
-    const saved =
-      (1 - optimized.size / original.size) * 100;
-
-    console.log(
-      `${relativePath}: ` +
-      `${(original.size / 1024).toFixed(0)} KB -> ` +
-      `${(optimized.size / 1024).toFixed(0)} KB ` +
-      `(${saved.toFixed(1)}% smaller)`
-    );
-  }
-}
-
-await processDirectory(inputDir);
-
-console.log("\nImage optimization complete.");
-console.log("Output: public/optimized-images");
+console.log("Image compression complete!");
+console.log(`Original: ${(original.size / 1024 / 1024).toFixed(2)} MB`);
+console.log(`Optimized: ${(optimized.size / 1024 / 1024).toFixed(2)} MB`);
+console.log(`Space saved: ${saved.toFixed(1)}%`);
+console.log(`Output: ${outputPath}`);

@@ -58,7 +58,7 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
           bg-cover bg-[center_54%]
         "
         style={{
-          backgroundImage: "url('/images/cover.webp')",
+          backgroundImage: "url('/images/cover-optimized.webp')",
         }}
         aria-hidden="true"
       />
