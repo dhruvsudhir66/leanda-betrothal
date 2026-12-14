@@ -8,22 +8,22 @@ import { Reveal } from "@/components/ui/reveal";
 
 const galleryImages = [
   {
-    src: "/images/couple-2.jpeg",
+    src: "/images/couple-2.webp",
     alt: "A moment together",
     rotation: "-1.8deg",
   },
   {
-    src: "/images/countdown-couple.jpeg",
+    src: "/images/countdown-couple.webp",
     alt: "A favourite memory",
     rotation: "1.5deg",
   },
   {
-    src: "/images/story.jpeg",
+    src: "/images/story.webp",
     alt: "A moment to remember",
     rotation: "1deg",
   },
   {
-    src: "/images/hero.jpeg",
+    src: "/images/hero.webp",
     alt: "Together in a beautiful moment",
     rotation: "-1.5deg",
   },
@@ -33,7 +33,7 @@ const galleryImages = [
     rotation: "-1deg",
   },
   {
-    src: "/images/couple-7.jpeg",
+    src: "/images/couple-7.webp",
     alt: "A beautiful moment together",
     rotation: "1.8deg",
   },

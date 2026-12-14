@@ -126,7 +126,7 @@ export function Events() {
         className="pointer-events-none absolute -left-8 top-[8%] z-0 w-[155px] opacity-[0.16] mix-blend-multiply sm:-left-10 sm:top-[5%] sm:w-[230px] lg:w-[275px]"
       >
         <Image
-          src="/images/decorations/florals.png"
+          src="/images/decorations/florals.webp"
           alt=""
           width={736}
           height={1104}
@@ -140,7 +140,7 @@ export function Events() {
         className="pointer-events-none absolute -right-5 top-[3%] z-0 w-[115px] rotate-12 opacity-[0.13] mix-blend-multiply sm:right-0 sm:w-[170px] lg:w-[200px]"
       >
         <Image
-          src="/images/decorations/botanical.png"
+          src="/images/decorations/botanical.webp"
           alt=""
           width={736}
           height={736}
@@ -154,7 +154,7 @@ export function Events() {
         className="pointer-events-none absolute -right-8 bottom-0 z-0 w-[145px] -rotate-12 opacity-[0.12] mix-blend-multiply sm:-right-5 sm:w-[210px] lg:w-[245px]"
       >
         <Image
-          src="/images/decorations/leaves.png"
+          src="/images/decorations/leaves.webp"
           alt=""
           width={736}
           height={1104}
@@ -168,7 +168,7 @@ export function Events() {
         className="pointer-events-none absolute bottom-[8%] left-[12%] z-0 w-[55px] opacity-[0.12] mix-blend-multiply sm:left-[18%] sm:w-[75px]"
       >
         <Image
-          src="/images/decorations/butterfly.png"
+          src="/images/decorations/butterfly.webp"
           alt=""
           width={736}
           height={736}

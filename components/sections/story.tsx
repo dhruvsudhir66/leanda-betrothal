@@ -45,7 +45,7 @@ export function Story() {
         className="pointer-events-none absolute -right-12 top-8 z-0 w-[210px] opacity-[0.22] mix-blend-multiply sm:-right-16 sm:top-0 sm:w-[310px] lg:w-[370px]"
       >
         <Image
-          src="/images/decorations/florals.png"
+          src="/images/decorations/florals.webp"
           alt=""
           width={736}
           height={1104}
@@ -59,7 +59,7 @@ export function Story() {
         className="pointer-events-none absolute -bottom-12 -left-12 z-0 w-[195px] opacity-[0.20] mix-blend-multiply sm:-bottom-16 sm:-left-16 sm:w-[290px] lg:w-[340px]"
       >
         <Image
-          src="/images/decorations/botanical.png"
+          src="/images/decorations/botanical.webp"
           alt=""
           width={736}
           height={736}
@@ -73,7 +73,7 @@ export function Story() {
         className="pointer-events-none absolute left-[8%] top-[17%] z-0 w-[48px] opacity-[0.32] mix-blend-multiply sm:left-[13%] sm:top-[15%] sm:w-[65px]"
       >
         <Image
-          src="/images/decorations/butterfly.png"
+          src="/images/decorations/butterfly.webp"
           alt=""
           width={736}
           height={736}
@@ -127,7 +127,7 @@ export function Story() {
                   style={{ y: imageY }}
                 >
                   <Image
-                    src="/images/story.jpeg"
+                    src="/images/story.webp"
                     alt="Leanda and Anjo sharing a tender moment together"
                     fill
                     sizes="(max-width: 640px) 82vw, 390px"

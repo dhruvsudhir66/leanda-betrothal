@@ -64,7 +64,7 @@ export function Countdown() {
         className="pointer-events-none absolute -left-16 top-12 z-0 w-[150px] opacity-[0.10] mix-blend-multiply sm:w-[210px]"
       >
         <Image
-          src="/images/decorations/botanical.png"
+          src="/images/decorations/botanical.webp"
           alt=""
           width={736}
           height={736}
@@ -77,7 +77,7 @@ export function Countdown() {
         className="pointer-events-none absolute -right-12 bottom-8 z-0 w-[145px] rotate-180 opacity-[0.11] mix-blend-multiply sm:w-[200px]"
       >
         <Image
-          src="/images/decorations/botanical.png"
+          src="/images/decorations/botanical.webp"
           alt=""
           width={736}
           height={736}
@@ -109,7 +109,7 @@ export function Countdown() {
             }}
           >
             <Image
-              src="/images/decorations/leaves.png"
+              src="/images/decorations/leaves.webp"
               alt=""
               width={736}
               height={1104}
@@ -141,7 +141,7 @@ export function Countdown() {
 
             <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9]">
               <Image
-                src="/images/countdown-couple.jpeg"
+                src="/images/countdown-couple.webp"
                 alt="Leanda and Anjo"
                 fill
                 sizes="(max-width: 768px) 100vw, 780px"

@@ -147,7 +147,7 @@ function Person({
           "
         >
           <Image
-            src="/images/decorations/butterfly.png"
+            src="/images/decorations/butterfly.webp"
             alt=""
             width={736}
             height={736}
@@ -170,7 +170,7 @@ function Person({
           "
         >
           <Image
-            src="/images/decorations/leaves.png"
+            src="/images/decorations/leaves.webp"
             alt=""
             width={736}
             height={1104}
@@ -344,9 +344,9 @@ export function Couple() {
         parents="Daughter of Late Varghese Kudiyirikkal & Mrs. Ancy Varghese"
         description="Loves good conversations, family moments, little adventures and making memories along the way."
         images={[
-          "/images/bride-2.jpeg",
-          "/images/bride-1.jpeg",
-          "/images/bride-3.jpeg",
+          "/images/bride-2.webp",
+          "/images/bride-1.webp",
+          "/images/bride-3.webp",
         ]}
       />
 
@@ -359,9 +359,9 @@ export function Couple() {
         parents="Son of Mr. Anto P D & Mrs. Ruby Anto"
         description="A kind and thoughtful soul who finds happiness in the little things. He loves spending time with family, sharing laughter and looking forward to all the adventures life has in store."
         images={[
-          "/images/groom-1.jpeg",
-          "/images/groom-2.jpeg",
-          "/images/groom-3.jpeg",
+          "/images/groom-1.webp",
+          "/images/groom-2.webp",
+          "/images/groom-3.webp",
         ]}
       />
     </>

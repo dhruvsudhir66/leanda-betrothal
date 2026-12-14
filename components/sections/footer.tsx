@@ -13,7 +13,7 @@ export function Footer() {
         className="pointer-events-none absolute -bottom-8 -left-5 z-0 w-[135px] opacity-[0.17] mix-blend-multiply sm:-bottom-12 sm:left-0 sm:w-[190px] lg:w-[225px]"
       >
         <Image
-          src="/images/decorations/sunflower.png"
+          src="/images/decorations/sunflower.webp"
           alt=""
           width={736}
           height={736}
@@ -27,7 +27,7 @@ export function Footer() {
         className="pointer-events-none absolute -bottom-8 -right-5 z-0 w-[135px] -scale-x-100 opacity-[0.17] mix-blend-multiply sm:-bottom-12 sm:right-0 sm:w-[190px] lg:w-[225px]"
       >
         <Image
-          src="/images/decorations/sunflower.png"
+          src="/images/decorations/sunflower.webp"
           alt=""
           width={736}
           height={736}
