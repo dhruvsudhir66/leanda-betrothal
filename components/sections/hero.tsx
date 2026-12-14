@@ -51,7 +51,7 @@ export function Hero() {
         aria-hidden="true"
       >
         <Image
-          src="/images/save-the-date.jpeg"
+          src="/images/cover.jpeg"
           alt=""
           fill
           priority

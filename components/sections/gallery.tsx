@@ -1,181 +1,289 @@
 
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { motion, useReducedMotion } from 'framer-motion';
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
 
-import { Reveal } from '@/components/ui/reveal';
+import { Reveal } from "@/components/ui/reveal";
 
 const galleryImages = [
   {
-    src: '/images/couple-1.jpeg',
-    alt: 'A moment together',
-    rotation: '-rotate-[2deg]',
+    src: "/images/couple-2.jpeg",
+    alt: "A moment together",
+    rotation: "-1.8deg",
   },
   {
-    src: '/images/couple-2.jpeg',
-    alt: 'A favourite memory',
-    rotation: 'rotate-[1.5deg]',
+    src: "/images/countdown-couple.jpeg",
+    alt: "A favourite memory",
+    rotation: "1.5deg",
   },
   {
-    src: '/images/story.jpeg',
-    alt: 'A moment to remember',
-    rotation: '-rotate-[1deg]',
+    src: "/images/story.jpeg",
+    alt: "A moment to remember",
+    rotation: "1deg",
   },
   {
-    src: '/images/hero.jpeg',
-    alt: 'Together in a beautiful moment',
-    rotation: 'rotate-[2deg]',
+    src: "/images/hero.jpeg",
+    alt: "Together in a beautiful moment",
+    rotation: "-1.5deg",
   },
   {
-    src: '/images/save-the-date.jpeg',
-    alt: 'Together in a beautiful moment',
-    rotation: 'rotate-[2deg]',
+    src: "/images/couple-6.jpeg",
+    alt: "A beautiful moment together",
+    rotation: "-1deg",
+  },
+  {
+    src: "/images/couple-7.jpeg",
+    alt: "A beautiful moment together",
+    rotation: "1.8deg",
   },
 ];
 
-const butterflies = [
-  {
-    position: 'left-[4%] top-[20%]',
-    size: 'w-[34px] sm:w-[46px]',
-    rotation: '-rotate-12',
-    duration: 5.5,
-    delay: 0,
-    distance: -13,
-  },
-  {
-    position: 'right-[5%] top-[18%]',
-    size: 'w-[31px] sm:w-[43px]',
-    rotation: 'rotate-[18deg]',
-    duration: 6.5,
-    delay: 1.2,
-    distance: 11,
-  },
-  {
-    position: 'left-[6%] bottom-[18%]',
-    size: 'w-[32px] sm:w-[44px]',
-    rotation: 'rotate-[15deg]',
-    duration: 6,
-    delay: 2,
-    distance: -10,
-  },
-  {
-    position: 'right-[4%] bottom-[15%]',
-    size: 'w-[35px] sm:w-[47px]',
-    rotation: '-rotate-[20deg]',
-    duration: 7,
-    delay: 0.8,
-    distance: 14,
-  },
-];
+function Polaroid({
+  src,
+  alt,
+  rotation,
+  delay = 0,
+}: {
+  src: string;
+  alt: string;
+  rotation: string;
+  delay?: number;
+}) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <Reveal delay={delay}>
+      <motion.div
+        initial={
+          reduceMotion
+            ? false
+            : { opacity: 0, y: 24, rotate: 0 }
+        }
+        whileInView={{
+          opacity: 1,
+          y: 0,
+          rotate: rotation,
+        }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: 0.85,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        whileHover={
+          reduceMotion
+            ? undefined
+            : {
+                y: -5,
+                rotate: "0deg",
+                scale: 1.025,
+                transition: { duration: 0.3 },
+              }
+        }
+        className="
+          group relative mx-auto
+          w-full max-w-[310px]
+          bg-[#FFFDF7]
+          p-[7px] pb-[7px]
+          shadow-[0_8px_24px_rgba(65,67,49,0.13)]
+          ring-1 ring-[#B5A36D]/20
+          sm:p-[10px]
+        "
+      >
+        {/* Photograph */}
+        <div className="
+          relative aspect-[4/5]
+          w-full overflow-hidden
+          bg-[#E9E5D8]
+        ">
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="
+              (max-width: 640px) 44vw,
+              (max-width: 1024px) 40vw,
+              310px
+            "
+            quality={90}
+            className="
+              object-cover
+              transition-transform duration-700
+              ease-out group-hover:scale-[1.035]
+            "
+          />
+        </div>
+
+        {/* Translucent paper tape */}
+        <div
+          aria-hidden="true"
+          className="
+            pointer-events-none absolute
+            -top-[9px] left-1/2 z-10
+            h-[23px] w-[76px]
+            -translate-x-1/2 rotate-[-5deg]
+            border-x border-white/30
+            bg-[#E9E5D8]/75
+            shadow-[0_2px_5px_rgba(65,67,49,0.08)]
+            backdrop-blur-[2px]
+            sm:-top-[11px]
+            sm:h-[27px] sm:w-[94px]
+          "
+        />
+      </motion.div>
+    </Reveal>
+  );
+}
 
 export function Gallery() {
   const reduceMotion = useReducedMotion();
 
+  const leftColumn = galleryImages.filter((_, index) =>
+    [0, 2, 4].includes(index)
+  );
+
+  const rightColumn = galleryImages.filter((_, index) =>
+    [1, 3, 5].includes(index)
+  );
+
   return (
     <section
       id="gallery"
-      className="relative isolate overflow-hidden bg-[#F8F5EB] px-5 py-16 sm:px-8 sm:py-24"
+      className="
+        relative isolate overflow-hidden
+        bg-[#F8F5EB]
+        px-4 py-16
+        sm:px-8 sm:py-20
+        lg:py-24
+      "
     >
-      {/* Floating butterflies */}
+      {/* Soft sage background wash */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute
+          -left-40 top-[15%]
+          h-[420px] w-[420px]
+          rounded-full bg-[#8B9F7B]/10
+          blur-[110px]
+        "
+      />
 
-      {!reduceMotion &&
-        butterflies.map((butterfly, index) => (
-          <motion.div
-            key={index}
-            aria-hidden="true"
-            className={`pointer-events-none absolute z-0 ${butterfly.position} ${butterfly.size} ${butterfly.rotation}`}
-            animate={{
-              y: [0, butterfly.distance, 0],
-              x: [0, index % 2 === 0 ? 8 : -8, 0],
-              rotate: [
-                index % 2 === 0 ? -8 : 12,
-                index % 2 === 0 ? 5 : -5,
-                index % 2 === 0 ? -8 : 12,
-              ],
-              scale: [1, 1.06, 1],
-            }}
-            transition={{
-              duration: butterfly.duration,
-              delay: butterfly.delay,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            <Image
-              src="/images/decorations/butterfly.png"
-              alt=""
-              width={736}
-              height={736}
-              className="h-auto w-full opacity-75 drop-shadow-[0_2px_3px_rgba(89,107,77,0.18)]"
-            />
-          </motion.div>
-        ))}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute
+          -right-40 bottom-[10%]
+          h-[420px] w-[420px]
+          rounded-full bg-[#B5A36D]/10
+          blur-[110px]
+        "
+      />
 
       <div className="section-shell relative z-10">
 
         {/* Gallery heading */}
+        <Reveal className="mb-14 text-center sm:mb-20">
 
-        <Reveal className="mb-12 text-center sm:mb-16">
-          <p className="font-italiana text-[10px] tracking-[.3em] text-[#8B9F7B]">
+          <p className="
+            font-italiana text-[10px]
+            tracking-[.32em] text-[#8B9F7B]
+          ">
             LITTLE MOMENTS, BIG MEMORIES
           </p>
 
-          <h2 className="mt-3 font-display text-3xl text-[#596B4D] sm:text-4xl">
+          <h2 className="
+            mt-2 font-display text-3xl
+            text-[#596B4D]
+            sm:text-4xl lg:text-5xl
+          ">
             A few moments
           </h2>
 
-          <div className="mx-auto mt-5 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#B5A36D]/50" />
-            <span className="text-[10px] text-[#B5A36D]">✧</span>
-            <span className="h-px w-8 bg-[#B5A36D]/50" />
+          <div className="
+            mx-auto mt-4 flex items-center
+            justify-center gap-3
+          ">
+            <span className="h-px w-9 bg-[#B5A36D]/50" />
+
+            <span className="
+              h-1.5 w-1.5 rotate-45
+              border border-[#B5A36D]/70
+            " />
+
+            <span className="h-px w-9 bg-[#B5A36D]/50" />
           </div>
+
         </Reveal>
 
-        {/* Polaroid gallery */}
+        {/* Asymmetrical scrapbook collage */}
+        <div className="
+          mx-auto grid max-w-[850px]
+          grid-cols-2 items-start
+          gap-x-4 gap-y-0
+          sm:gap-x-9
+          lg:gap-x-14
+        ">
 
-        <div className="mx-auto grid max-w-[790px] grid-cols-2 items-center justify-items-center gap-x-5 gap-y-9 sm:grid-cols-6 sm:gap-x-8 sm:gap-y-12">
-          {galleryImages.map((image, index) => (
-            <Reveal
-              key={image.src}
-              delay={index * 0.07}
-              className={`w-full max-w-[250px] ${
-                index < 3
-                  ? 'sm:col-span-2'
-                  : index === 3
-                    ? 'sm:col-span-2 sm:col-start-2'
-                    : 'sm:col-span-2 sm:col-start-4'
-              }`}
-            >
+          {/* LEFT COLUMN */}
+          <div className="flex flex-col gap-10 sm:gap-14">
+
+            {leftColumn.map((photo, index) => (
               <div
-                className={`group relative mx-auto w-full ${image.rotation} transition-transform duration-500 hover:z-10 hover:rotate-0 hover:scale-[1.035]`}
+                key={photo.src}
+                className={`
+                  ${index === 1 ? "translate-x-1 sm:translate-x-3" : ""}
+                  ${index === 2 ? "-translate-y-1 sm:-translate-y-2" : ""}
+                `}
               >
-                <div className="relative bg-[#FFFEF8] p-[7px] pb-7 shadow-[0_5px_18px_rgba(65,67,49,0.10)] ring-1 ring-[#D8D0B9]/70 sm:p-[9px] sm:pb-9">
-                  <div className="relative overflow-hidden bg-[#E9E5D8]">
-                    <Image
-                      src={image.src}
-                      alt={image.alt}
-                      width={900}
-                      height={1200}
-                      sizes="(max-width: 640px) 44vw, 250px"
-                      className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                    />
-                  </div>
-
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-[10px] left-1/2 h-[2px] w-7 -translate-x-1/2 rounded-full bg-[#B5A36D]/55 sm:bottom-[13px]"
-                  />
-                </div>
-
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 -top-2 h-5 w-5 rounded-full border border-[#B5A36D]/40 bg-[#F8F5EB]/80"
+                <Polaroid
+                  src={photo.src}
+                  alt={photo.alt}
+                  rotation={photo.rotation}
+                  delay={index * 0.12}
                 />
               </div>
-            </Reveal>
-          ))}
+            ))}
+
+          </div>
+
+          {/* RIGHT COLUMN */}
+          <div className="
+            flex flex-col gap-10
+            pt-12 sm:gap-14 sm:pt-20
+          ">
+
+            {rightColumn.map((photo, index) => (
+              <div
+                key={photo.src}
+                className={`
+                  ${index === 0 ? "translate-x-1 sm:translate-x-3" : ""}
+                  ${index === 1 ? "-translate-x-1 sm:-translate-x-3" : ""}
+                `}
+              >
+                <Polaroid
+                  src={photo.src}
+                  alt={photo.alt}
+                  rotation={photo.rotation}
+                  delay={0.15 + index * 0.12}
+                />
+              </div>
+            ))}
+
+          </div>
+
         </div>
+
+        {/* Subtle closing ornament */}
+        <Reveal className="mt-16 flex justify-center sm:mt-20">
+          <div className="flex items-center gap-3">
+            <span className="h-px w-10 bg-[#B5A36D]/45" />
+            <span className="font-display text-xl text-[#8B9F7B]">
+              &amp;
+            </span>
+            <span className="h-px w-10 bg-[#B5A36D]/45" />
+          </div>
+        </Reveal>
 
       </div>
     </section>

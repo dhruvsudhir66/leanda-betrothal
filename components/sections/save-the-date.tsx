@@ -11,6 +11,13 @@ type SaveTheDateProps = { onOpen: () => void };
 
 export function SaveTheDate({ onOpen }: SaveTheDateProps) {
   const reduceMotion = useReducedMotion();
+  const handleOpenInvitation = () => {
+    window.dispatchEvent(
+      new Event("wedding-invitation-opened")
+    );
+
+    onOpen();
+  };
 
   return (
     <motion.section
@@ -34,7 +41,7 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
       <div
         className="absolute inset-0 scale-[1.035] bg-cover bg-[center_54%]"
         style={{
-          backgroundImage: "url('/images/save-the-date.jpeg')",
+          backgroundImage: "url('/images/cover.jpeg')",
         }}
         aria-hidden="true"
       />
@@ -176,7 +183,7 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
             <div className="photo-frame relative mt-4 w-full p-[4px] sm:mt-7 sm:p-[6px]">
               <div className="relative aspect-[16/9] overflow-hidden bg-[#d9ddcf] sm:aspect-[4/3]">
                 <Image
-                  src="/images/hero-cover.jpeg"
+                  src="/images/hero-card.jpeg"
                   alt={`${wedding.bride} and ${wedding.groom}`}
                   fill
                   priority
@@ -206,7 +213,7 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
             {/* Open invitation button */}
             <button
               type="button"
-              onClick={onOpen}
+              onClick={handleOpenInvitation}
               className="
                 save-date-open group relative mt-5
                 inline-flex items-center justify-center gap-3
