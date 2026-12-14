@@ -12,13 +12,15 @@ export function MusicPlayer({
   visible = false,
 }: MusicPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
+
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // Start music after the invitation is opened.
   useEffect(() => {
     const startMusic = async () => {
       const audio = audioRef.current;
 
-      if (!audio || !audio.paused) return;
+      if (!audio || !audio.paused || document.hidden) return;
 
       try {
         await audio.play();
@@ -40,9 +42,46 @@ export function MusicPlayer({
     };
   }, []);
 
+  // Pause music whenever the page enters the background.
+  useEffect(() => {
+    const pauseMusic = () => {
+      if (document.hidden) {
+        audioRef.current?.pause();
+      }
+    };
+
+    const handlePageHide = () => {
+      audioRef.current?.pause();
+    };
+
+    document.addEventListener(
+      "visibilitychange",
+      pauseMusic
+    );
+
+    window.addEventListener(
+      "pagehide",
+      handlePageHide
+    );
+
+    return () => {
+      document.removeEventListener(
+        "visibilitychange",
+        pauseMusic
+      );
+
+      window.removeEventListener(
+        "pagehide",
+        handlePageHide
+      );
+    };
+  }, []);
+
+  // Manual play / pause control.
   const toggleMusic = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+
+    if (!audio || document.hidden) return;
 
     if (audio.paused) {
       try {
@@ -61,7 +100,7 @@ export function MusicPlayer({
         ref={audioRef}
         src="/audio/song.mp3"
         loop
-        preload="auto"
+        preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
@@ -73,8 +112,8 @@ export function MusicPlayer({
             onClick={toggleMusic}
             aria-label={
               isPlaying
-                ? "Pause wedding music"
-                : "Play wedding music"
+                ? "Pause background music"
+                : "Play background music"
             }
             aria-pressed={isPlaying}
             className="
@@ -92,15 +131,22 @@ export function MusicPlayer({
             {isPlaying ? (
               <Pause size={19} strokeWidth={1.6} />
             ) : (
-              <Play size={19} strokeWidth={1.6} className="ml-0.5" />
+              <Play
+                size={19}
+                strokeWidth={1.6}
+                className="ml-0.5"
+              />
             )}
 
             {isPlaying && (
-              <span className="
-                absolute -right-1 -top-1 flex h-5 w-5
-                items-center justify-center rounded-full
-                border border-[#F8F5EB] bg-[#8B9F7B] text-white
-              ">
+              <span
+                className="
+                  absolute -right-1 -top-1 flex h-5 w-5
+                  items-center justify-center rounded-full
+                  border border-[#F8F5EB]
+                  bg-[#8B9F7B] text-white
+                "
+              >
                 <Music2 size={11} />
               </span>
             )}
