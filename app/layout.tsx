@@ -15,7 +15,7 @@ const siteUrl =
   'https://la-wedding-invitation.dhruvsudhir123.workers.dev';
 
 const shareImage =
-  'https://la-wedding-invitation.dhruvsudhir123.workers.dev/images/cover-optimized.webp';
+  'https://la-wedding-invitation.dhruvsudhir123.workers.dev/images/og-betrothal.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: 'The Betrothal of Leanda & Anjo',
-        type: 'image/webp',
+        type: 'image/jpeg',
       },
     ],
   },
