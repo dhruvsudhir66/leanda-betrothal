@@ -15,6 +15,103 @@ type PersonProps = {
   number: string;
 };
 
+function Polaroid({
+  src,
+  alt,
+  rotation,
+  delay = 0,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  rotation: number;
+  delay?: number;
+  className?: string;
+}) {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <motion.div
+      initial={
+        reduceMotion
+          ? false
+          : {
+              opacity: 0,
+              y: 24,
+              rotate: rotation * 0.5,
+            }
+      }
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        rotate: rotation,
+      }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.85,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileHover={
+        reduceMotion
+          ? undefined
+          : {
+              y: -5,
+              rotate: 0,
+              scale: 1.025,
+              transition: { duration: 0.3 },
+            }
+      }
+      className={`
+        absolute
+        bg-[#FFFDF7]
+        p-[6px] pb-[18px]
+        shadow-[0_10px_28px_rgba(43,48,34,0.16)]
+        ring-1 ring-[#B5A36D]/25
+        sm:p-[10px] sm:pb-[26px]
+        ${className}
+      `}
+    >
+      {/* Photograph */}
+
+      <div className="
+        relative aspect-[4/5]
+        w-full overflow-hidden
+        bg-[#E9E5D8]
+      ">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="
+            (max-width: 640px) 40vw,
+            (max-width: 1024px) 35vw,
+            340px
+          "
+          quality={85}
+          className="object-cover"
+        />
+      </div>
+
+      {/* Translucent paper tape */}
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute
+          -top-[8px] left-1/2 z-30
+          h-[19px] w-[58px]
+          -translate-x-1/2 -rotate-6
+          border-x border-white/40
+          bg-[#E9E5D8]/80
+          shadow-sm backdrop-blur-[2px]
+          sm:-top-3 sm:h-7 sm:w-24
+        "
+      />
+    </motion.div>
+  );
+}
+
 function Person({
   kind,
   name,
@@ -23,7 +120,6 @@ function Person({
   images,
   number,
 }: PersonProps) {
-  const reduceMotion = useReducedMotion();
   const isBride = kind === "the bride";
 
   return (
@@ -31,10 +127,10 @@ function Person({
       className="
         relative isolate overflow-hidden
         bg-[#F8F5EB]
-        px-4 py-12
+        px-4 py-14
         text-[#33372D]
-        sm:px-8 sm:py-16
-        lg:py-20
+        sm:px-8 sm:py-20
+        lg:py-24
       "
     >
       {/* BRIDE DECORATION */}
@@ -43,9 +139,11 @@ function Person({
         <div
           aria-hidden="true"
           className="
-            pointer-events-none absolute right-[8%] top-[30%] z-0
-            w-[30px] rotate-12 opacity-[0.2] mix-blend-multiply
-            sm:right-[15%] sm:w-[44px]
+            pointer-events-none absolute
+            right-[5%] top-[27%] z-0
+            w-[30px] rotate-12
+            opacity-[0.2] mix-blend-multiply
+            sm:right-[12%] sm:w-[44px]
           "
         >
           <Image
@@ -64,8 +162,10 @@ function Person({
         <div
           aria-hidden="true"
           className="
-            pointer-events-none absolute right-0 top-0 z-0
-            w-[130px] opacity-[0.12] mix-blend-multiply
+            pointer-events-none absolute
+            right-0 top-0 z-0
+            w-[130px] opacity-[0.12]
+            mix-blend-multiply
             sm:w-[200px] lg:w-[240px]
           "
         >
@@ -85,165 +185,143 @@ function Person({
 
         {/* SECTION NUMBER */}
 
-        <Reveal className="mb-6 text-center sm:mb-9">
-          <p className="font-italiana text-[10px] tracking-[.35em] text-[#8B9F7B]">
+        <Reveal className="mb-10 text-center sm:mb-14">
+          <p className="
+            font-italiana text-[10px]
+            tracking-[.35em] text-[#8B9F7B]
+          ">
             {number}
             <span className="mx-3 text-[#B5A36D]">/</span>
             {kind.toUpperCase()}
           </p>
+
+          <div className="
+            mx-auto mt-4 flex items-center
+            justify-center gap-3
+          ">
+            <span className="h-px w-8 bg-[#B5A36D]/45" />
+
+            <span className="
+              h-1.5 w-1.5 rotate-45
+              border border-[#B5A36D]/70
+            " />
+
+            <span className="h-px w-8 bg-[#B5A36D]/45" />
+          </div>
         </Reveal>
 
-        {/* THREE IMAGE GALLERY */}
+        {/* THREE-PHOTO SCRAPBOOK COLLAGE */}
 
-        <div
-          className="
-            mx-auto grid w-full max-w-[1200px]
-            grid-cols-[0.95fr_1.3fr_0.95fr]
-            items-center gap-2
-            sm:gap-7
-            lg:gap-12
-          "
-        >
-          {/* FIRST IMAGE */}
+        <div className="
+          relative mx-auto
+          w-full max-w-[820px]
+          h-[390px]
+          sm:h-[470px]
+          lg:h-[500px]
+        ">
 
-          <Reveal className="relative z-10 mt-10 sm:mt-16">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.8,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="
-                relative rotate-[-3deg]
-                border border-[#B5A36D]/35
-                bg-[#F8F5EB] p-1.5
-                shadow-[0_10px_30px_rgba(51,55,45,0.10)]
-                sm:p-3
-              "
-            >
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#E9E5D8]">
-                <Image
-                  src={images[0]}
-                  alt={`${name} photograph 1`}
-                  fill
-                  sizes="(max-width: 640px) 31vw, (max-width: 1024px) 30vw, 370px"
-                  quality={90}
-                  className="object-cover transition-transform duration-700 hover:scale-[1.035]"
-                />
-              </div>
-            </motion.div>
-          </Reveal>
+          {/* LEFT PHOTOGRAPH */}
 
-          {/* CENTRAL IMAGE */}
+          <Polaroid
+            src={images[0]}
+            alt={`${name} photograph 1`}
+            rotation={-5}
+            delay={0.1}
+            className="
+              left-0 top-[18%]
+              z-10 w-[40%]
+            "
+          />
 
-          <Reveal className="relative z-20">
-            <motion.div
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, y: 30, scale: 0.97 }
-              }
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 1,
-                delay: 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="
-                border border-[#B5A36D]/45
-                bg-[#F8F5EB] p-1.5
-                shadow-[0_18px_45px_rgba(51,55,45,0.14)]
-                sm:p-3
-              "
-            >
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#E9E5D8]">
-                <Image
-                  src={images[1]}
-                  alt={`${name} portrait`}
-                  fill
-                  sizes="(max-width: 640px) 43vw, (max-width: 1024px) 42vw, 500px"
-                  quality={90}
-                  className="object-cover transition-transform duration-700 hover:scale-[1.035]"
-                />
-              </div>
-            </motion.div>
-          </Reveal>
+          {/* CENTRAL PHOTOGRAPH */}
 
-          {/* THIRD IMAGE */}
+          <Polaroid
+            src={images[1]}
+            alt={`${name} portrait`}
+            rotation={1.5}
+            delay={0.2}
+            className="
+              left-[30%] top-0
+              z-30 w-[40%]
+            "
+          />
 
-          <Reveal className="relative z-10 mt-10 sm:mt-16">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="
-                relative rotate-[3deg]
-                border border-[#B5A36D]/35
-                bg-[#F8F5EB] p-1.5
-                shadow-[0_10px_30px_rgba(51,55,45,0.10)]
-                sm:p-3
-              "
-            >
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#E9E5D8]">
-                <Image
-                  src={images[2]}
-                  alt={`${name} photograph 3`}
-                  fill
-                  sizes="(max-width: 640px) 31vw, (max-width: 1024px) 30vw, 370px"
-                  quality={90}
-                  className="object-cover transition-transform duration-700 hover:scale-[1.035]"
-                />
-              </div>
-            </motion.div>
-          </Reveal>
+          {/* RIGHT PHOTOGRAPH */}
+
+          <Polaroid
+            src={images[2]}
+            alt={`${name} photograph 3`}
+            rotation={5}
+            delay={0.3}
+            className="
+              right-0 top-[18%]
+              z-20 w-[40%]
+            "
+          />
 
         </div>
 
         {/* NAME AND PERSONAL DETAILS */}
 
-        <Reveal className="mx-auto mt-8 max-w-[600px] text-center sm:mt-10">
+        <Reveal className="
+          relative mx-auto mt-8
+          max-w-[600px] text-center
+          sm:mt-12
+        ">
 
-          <p className="font-italiana text-[9px] tracking-[.3em] text-[#8B9F7B]">
-            {isBride ? "INTRODUCING THE BRIDE" : "INTRODUCING THE GROOM"}
+          <p className="
+            font-italiana text-[9px]
+            tracking-[.3em] text-[#8B9F7B]
+          ">
+            {isBride
+              ? "INTRODUCING THE BRIDE"
+              : "INTRODUCING THE GROOM"}
           </p>
 
-          <h2
-            className="
-              couple-person-name mt-2
-              text-[58px] leading-[1.12]
-              text-[#596B4D]
-              sm:mt-3 sm:text-[72px]
-              lg:text-[80px]
-            "
-          >
+          <h2 className="
+            couple-person-name mt-2
+            text-[58px] leading-[1.12]
+            text-[#596B4D]
+            sm:mt-3 sm:text-[72px]
+            lg:text-[80px]
+          ">
             {name}
           </h2>
 
           {/* FINE ORNAMENT */}
 
-          <div className="mx-auto mt-4 flex items-center justify-center gap-3">
+          <div className="
+            mx-auto mt-4 flex items-center
+            justify-center gap-3
+          ">
             <span className="h-px w-10 bg-[#B5A36D]/40" />
-            <span className="h-1.5 w-1.5 rotate-45 border border-[#B5A36D]/70" />
+
+            <span className="
+              h-1.5 w-1.5 rotate-45
+              border border-[#B5A36D]/70
+            " />
+
             <span className="h-px w-10 bg-[#B5A36D]/40" />
           </div>
 
           {/* PARENTS */}
 
-          <p className="mx-auto mt-3 max-w-[460px] font-italiana text-[11px] leading-7 tracking-[.08em] text-[#77796E] sm:text-xs">
+          <p className="
+            mx-auto mt-3 max-w-[460px]
+            font-italiana text-[11px]
+            leading-7 tracking-[.08em]
+            text-[#77796E] sm:text-xs
+          ">
             {parents}
           </p>
 
           {/* DESCRIPTION */}
 
-          <p className="mx-auto mt-3 max-w-[430px] text-[13px] leading-[2] text-[#686B60] sm:text-sm">
+          <p className="
+            mx-auto mt-3 max-w-[430px]
+            text-[13px] leading-[2]
+            text-[#686B60] sm:text-sm
+          ">
             {description}
           </p>
 

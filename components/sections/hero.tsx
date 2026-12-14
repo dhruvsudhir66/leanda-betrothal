@@ -51,7 +51,7 @@ export function Hero() {
         aria-hidden="true"
       >
         <Image
-          src="/images/cover.jpeg"
+          src="/images/cover.webp"
           alt=""
           fill
           priority

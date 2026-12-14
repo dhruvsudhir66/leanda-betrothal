@@ -41,7 +41,7 @@ export function SaveTheDate({ onOpen }: SaveTheDateProps) {
       <div
         className="absolute inset-0 scale-[1.035] bg-cover bg-[center_54%]"
         style={{
-          backgroundImage: "url('/images/cover.jpeg')",
+          backgroundImage: "url('/images/cover.webp')",
         }}
         aria-hidden="true"
       />
