@@ -3,6 +3,7 @@
 
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
+import { CalendarPlus } from 'lucide-react';
 
 import { Reveal } from '@/components/ui/reveal';
 import { useCountdown } from '@/hooks/use-countdown';
@@ -42,6 +43,89 @@ const fallingLeaves = [
     size: 'w-[38px] sm:w-[50px]',
   },
 ];
+
+function escapeICS(value: string) {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\n/g, '\\n');
+}
+
+function formatICSDate(date: Date) {
+  return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+
+async function addToCalendar() {
+  const startDate = new Date(wedding.dateISO);
+
+  if (Number.isNaN(startDate.getTime())) {
+    console.error('Invalid wedding dateISO configuration.');
+    return;
+  }
+
+  // Default event duration: 2 hours.
+  const endDate = new Date(startDate.getTime() + 2 * 60 * 60 * 1000);
+
+  const event = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Wyvernstack//Betrothal Invitation//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:leanda-anjo-betrothal-${startDate.getTime()}@wyvernstack.com`,
+    `DTSTAMP:${formatICSDate(new Date())}`,
+    `DTSTART:${formatICSDate(startDate)}`,
+    `DTEND:${formatICSDate(endDate)}`,
+    `SUMMARY:${escapeICS('The Betrothal of Leanda & Anjo')}`,
+    `LOCATION:${escapeICS('St. Assisi Church, Thuruthipuram')}`,
+    `DESCRIPTION:${escapeICS('Join us to celebrate the betrothal of Leanda & Anjo. We look forward to celebrating this special day with you!')}`,
+    'STATUS:CONFIRMED',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+
+  const file = new File(
+    [event],
+    'Leanda-and-Anjo-Betrothal.ics',
+    { type: 'text/calendar;charset=utf-8' }
+  );
+
+  // Use the native share sheet when the device supports sharing files.
+  if (
+    typeof navigator.share === 'function' &&
+    typeof navigator.canShare === 'function' &&
+    navigator.canShare({ files: [file] })
+  ) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: 'Leanda & Anjo - Betrothal',
+        text: 'Add our special day to your calendar. 🤍',
+      });
+      return;
+    } catch (error) {
+      // Do not trigger a download if the user simply cancels sharing.
+      if (error instanceof Error && error.name === 'AbortError') {
+        return;
+      }
+    }
+  }
+
+  // Fallback for browsers that do not support file sharing.
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = 'Leanda-and-Anjo-Betrothal.ics';
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export function Countdown() {
   const time = useCountdown(wedding.dateISO);
@@ -180,6 +264,33 @@ export function Countdown() {
 
             <p className="font-italiana text-[11px] tracking-[.22em] text-[#596B4D] sm:text-xs">
               {wedding.dateLabel.toUpperCase()}
+            </p>
+
+            {/* Add to Calendar */}
+
+            <button
+              type="button"
+              onClick={addToCalendar}
+              className="
+                mx-auto mt-7 inline-flex items-center justify-center gap-2.5
+                border border-[#596B4D]/50
+                px-6 py-3
+                font-italiana text-[10px] tracking-[.2em]
+                text-[#596B4D]
+                transition-colors duration-300
+                hover:bg-[#596B4D] hover:text-[#F8F5EB]
+                focus-visible:outline-none
+                focus-visible:ring-2 focus-visible:ring-[#8B9F7B]
+                focus-visible:ring-offset-2
+                sm:mt-8 sm:px-7 sm:py-3.5
+              "
+            >
+              <CalendarPlus size={15} strokeWidth={1.5} />
+              ADD TO CALENDAR
+            </button>
+
+            <p className="mt-3 font-italiana text-[10px] tracking-wide text-[#8B9F7B]">
+              Save the date and celebrate with us 🤍
             </p>
           </div>
 

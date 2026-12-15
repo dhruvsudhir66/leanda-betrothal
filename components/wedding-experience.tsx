@@ -13,6 +13,7 @@ import { Events } from "@/components/sections/events";
 import { Footer } from "@/components/sections/footer";
 import { Gallery } from "@/components/sections/gallery";
 import { MusicPlayer } from "@/components/ui/MusicPlayer";
+import { RSVP } from "./sections/rsvp";
 
 export function WeddingExperience() {
   const [opened, setOpened] = useState(false);
@@ -58,6 +59,7 @@ export function WeddingExperience() {
           <Gallery />
           <Countdown />
           <Events />
+          <RSVP />
           <Footer />
         </motion.div>
       )}
