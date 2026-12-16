@@ -214,7 +214,7 @@ export function Events() {
             number="02"
             title="Reception"
             venue="Samudra"
-            address="Kotta Kottpuram, Kodungallur"
+            address="Kotta Kottapuram, Kodungallur"
             time="6:00 PM"
             date={date}
             mapUrl="https://www.google.com/maps/search/?api=1&query=Samudra%2C+Kotta+Kottpuram%2C+Kodungallur%2C+Kerala"
