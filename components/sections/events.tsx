@@ -224,7 +224,7 @@ export function Events() {
         {/* Wedding colour palette */}
         <Reveal delay={0.12} className="mt-12 text-center sm:mt-16">
           <p className="font-italiana text-[9px] tracking-[.26em] text-[#8B9F7B]">
-            THE WEDDING PALETTE
+            THE COLORS FOR THE BIG DAY
           </p>
 
           <div className="mx-auto mt-5 flex max-w-[280px] items-center justify-center gap-7 sm:gap-10">
